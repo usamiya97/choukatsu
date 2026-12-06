@@ -6,6 +6,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import { axisColors, colors, hit, space, type } from './theme.ts';
 
 /** 相対輝度（WCAG の定義） */
@@ -125,4 +126,21 @@ test('本文は16px以上・行間1.4以上（読めない字を作らない）'
   assert.ok(type.body.lineHeight / type.body.fontSize >= 1.4);
   // 最小サイズでも12px（これ未満は本文として使わない）
   assert.ok(type.tiny.fontSize >= 12, String(type.tiny.fontSize));
+});
+
+/**
+ * 起動画面とアイコンの地色だけは app.json（ネイティブ設定）に直接書くしかなく、
+ * theme.ts を import できない。ズレると起動の瞬間に色の段差が出る
+ * （ネイティブのスプラッシュ → JS が立ち上がって bg が塗られるまでの間）。
+ * 「色は theme.ts 経由」の例外をここで縛って、片方だけ変わるのを防ぐ。
+ */
+test('app.json の起動画面とアイコンの地色が colors.bg と一致する', () => {
+  const app = JSON.parse(readFileSync(new URL('../app.json', import.meta.url), 'utf8'));
+  const splash = app.expo.plugins.find(
+    (p: unknown): p is [string, { backgroundColor: string }] =>
+      Array.isArray(p) && p[0] === 'expo-splash-screen'
+  );
+  assert.ok(splash, 'expo-splash-screen の設定が app.json に無い（起動が白画面になる）');
+  assert.equal(splash[1].backgroundColor, colors.bg);
+  assert.equal(app.expo.android.adaptiveIcon.backgroundColor, colors.bg);
 });

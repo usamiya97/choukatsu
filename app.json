@@ -3,7 +3,7 @@
     "name": "腸活",
     "slug": "chokatsu",
     "scheme": "chokatsu",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -29,11 +29,22 @@
       "expo-router",
       "expo-secure-store",
       [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#FDF4F7"
+        }
+      ],
+      [
         "expo-notifications",
         {
           "color": "#A62462"
         }
-      ]
+      ],
+      "expo-sharing",
+      "expo-status-bar"
     ]
   }
 }

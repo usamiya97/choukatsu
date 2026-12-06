@@ -9,7 +9,7 @@
 
 ## Tech Stack
 
-TypeScript (strict) / Expo SDK 57 + Expo Router / React Native 0.86 / react-native-svg /
+TypeScript (strict) / Expo SDK 58 + Expo Router / React Native 0.88 / react-native-svg /
 AsyncStorage / expo-secure-store / expo-notifications（お通じの時刻・§15）/
 expo-file-system + expo-sharing（記録の書き出しと読み込み・§17）/
 テストは `node:test` + tsx。**ESLint・Prettier・CI は未設定**（`npx expo lint` は設定がないため使わない）。
@@ -27,8 +27,9 @@ npm run dryrun:parse # 自由文入力が辞書だけでどこまで解けるか
 
 **作業を終える前に `npm test` と `npm run typecheck` を必ず通す。**
 
-⚠️ `npx expo install <pkg>` は peer 依存の衝突で失敗する（`react-dom@19.3.0` が `react@^19.3.0` を
-要求し、本体は `react@19.2.3`。react は SDK 57 / RN 0.86 の組み合わせで固定なので上げない）。
+⚠️ SDK 58 に上げた（2026-12-07・iPhone の Expo Go は最新SDKしか動かず、57では実機確認できなかったため）。
+react は SDK 58 / RN 0.88 の組み合わせ（19.3.0）で固定。依存を足すときは `npx expo install <pkg>` が
+通るはずだが、peer 依存で失敗したら
 追加するときは **`npm install <pkg>@<SDKのバージョン> --legacy-peer-deps`**。
 バージョンは `node_modules/expo/bundledNativeModules.json` を見る。
 素の `npm install`（引数なし）は通る。
